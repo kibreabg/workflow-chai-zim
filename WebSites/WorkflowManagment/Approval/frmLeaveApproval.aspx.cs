@@ -266,7 +266,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 if (_presenter.CurrentLeaveRequest.ProgressStatus != ProgressStatus.Completed.ToString())
                 {
                     SaveLeaveRequestStatus();
-                    _presenter.SaveOrUpdateLeaveRequest(_presenter.CurrentLeaveRequest);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentLeaveRequest);
                     ShowPrint();
                     if (ddlApprovalStatus.SelectedValue != "Rejected")
                     {

@@ -843,7 +843,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
             {
                 if (_presenter.CurrentPurchaseRequest.PurchaseRequestStatuses.Count != 0)
                 {
-                    _presenter.SaveOrUpdatePurchaseRequest(_presenter.CurrentPurchaseRequest);
+                    _presenter.SaveWorkflowRequestSubmission(_presenter.CurrentPurchaseRequest);
                     //ClearForm();
                     BindSearchPurchaseRequestGrid();
                     Master.ShowMessage(

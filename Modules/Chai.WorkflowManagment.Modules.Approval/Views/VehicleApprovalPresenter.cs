@@ -106,6 +106,11 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
             _controller.SaveOrUpdateEntity(VehicleRequest);
             _controller.CurrentObject = null;
         }
+        public void SaveWorkflowAction(VehicleRequest request)
+        {
+            _controller.SaveWorkflowAction(request);
+            _controller.CurrentObject = null;
+        }
         public IList<VehicleRequest> ListVehicleRequests(string RequestNo, string RequestDate, string ProgressStatus)
         {
             return _controller.ListVehicleRequests(RequestNo, RequestDate, ProgressStatus);

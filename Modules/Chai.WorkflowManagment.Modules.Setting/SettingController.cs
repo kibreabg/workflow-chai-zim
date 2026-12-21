@@ -1,4 +1,6 @@
+using System;
 using Chai.WorkflowManagment.CoreDomain;
+using Chai.WorkflowManagment.CoreDomain.Audit;
 using Chai.WorkflowManagment.CoreDomain.DataAccess;
 using Chai.WorkflowManagment.CoreDomain.Setting;
 using Chai.WorkflowManagment.CoreDomain.Users;
@@ -9,6 +11,7 @@ using Microsoft.Practices.CompositeWeb.Interfaces;
 using Microsoft.Practices.ObjectBuilder;
 using System.Collections.Generic;
 using System.Linq;
+using System.Transactions;
 
 namespace Chai.WorkflowManagment.Modules.Setting
 {
@@ -554,13 +557,34 @@ namespace Chai.WorkflowManagment.Modules.Setting
         public void SaveOrUpdateEntity<T>(T item) where T : class
         {
             IEntity entity = (IEntity)item;
+            PersistEntity(item, entity);
+            _workspace.CommitChanges();
+            _workspace.Refresh(item);
+        }
+
+        public void SaveWorkflowRequestSubmission<T>(T item) where T : class
+        {
+            IEntity entity = (IEntity)item;
+            WorkflowAuditEvent auditEvent;
+            if (!WorkflowAuditEventService.TryCreateSubmissionEvent(item, GetCurrentUser(), out auditEvent))
+                throw new InvalidOperationException("The workflow request is not in a submittable status.");
+
+            using (var scope = new TransactionScope())
+            {
+                PersistEntity(item, entity);
+                _workspace.CommitChanges();
+                WorkflowAuditEventService.AddEvent(_workspace, auditEvent, entity.Id);
+                scope.Complete();
+            }
+            _workspace.Refresh(item);
+        }
+
+        private void PersistEntity<T>(T item, IEntity entity) where T : class
+        {
             if (entity.Id == 0)
                 _workspace.Add<T>(item);
             else
                 _workspace.Update<T>(item);
-
-            _workspace.CommitChanges();
-            _workspace.Refresh(item);
         }
         public void DeleteEntity<T>(T item) where T : class
         {

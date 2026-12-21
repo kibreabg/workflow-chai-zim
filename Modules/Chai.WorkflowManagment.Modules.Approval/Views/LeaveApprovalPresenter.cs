@@ -89,6 +89,11 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
             _controller.SaveOrUpdateEntity(LeaveRequest);
             _controller.CurrentObject = null;
         }
+        public void SaveWorkflowAction(LeaveRequest request)
+        {
+            _controller.SaveWorkflowAction(request);
+            _controller.CurrentObject = null;
+        }
         public void SaveOrUpdateEmployeeLeave(EmployeeLeave EmployeeLeave)
         {
             _controller.SaveOrUpdateEntity(EmployeeLeave);

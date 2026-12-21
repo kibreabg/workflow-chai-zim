@@ -642,7 +642,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
                     //if (_presenter.CurrentFuelCardRequest.FuelCardRequestStatuses.Count != 0)
                     //{
                     
-                        _presenter.SaveOrUpdateFuelCardRequest(_presenter.CurrentFuelCardRequest);
+                        _presenter.SaveWorkflowRequestSubmission(_presenter.CurrentFuelCardRequest);
               
                     
             //ClearForm();

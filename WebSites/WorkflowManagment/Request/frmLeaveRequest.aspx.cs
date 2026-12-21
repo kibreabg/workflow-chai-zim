@@ -261,7 +261,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
                 if ((ddlLeaveType.SelectedItem.Text == "Annual Leave" && Convert.ToInt32(txtapplyfor.Text) < (txtforward.Text != "" ? Convert.ToInt32(txtforward.Text) : 0)) || ddlLeaveType.SelectedItem.Text != "Annual Leave")
                 {
                     GetCurrentApprover();
-                    _presenter.SaveOrUpdateLeaveRequest(_presenter.CurrentLeaveRequest);
+                    _presenter.SaveWorkflowRequestSubmission(_presenter.CurrentLeaveRequest);
                     ClearForm();
                     BindSearchLeaveRequestGrid();
                     Master.ShowMessage(new AppMessage("Successfully did a Leave  Request, Reference No - <b>'" + _presenter.CurrentLeaveRequest.RequestNo + "'</b>", RMessageType.Info));

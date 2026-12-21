@@ -301,7 +301,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 if (_presenter.CurrentPurchaseRequest.ProgressStatus != ProgressStatus.Completed.ToString())
                 {
                     SavePurchaseRequestStatus();
-                    _presenter.SaveOrUpdatePurchaseRequest(_presenter.CurrentPurchaseRequest);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentPurchaseRequest);
                     ShowPrint();
                     Master.ShowMessage(new AppMessage("Purchase Approval Processed", RMessageType.Info));
                     btnApprove.Enabled = false;

@@ -74,6 +74,11 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
             _controller.SaveOrUpdateEntity(CostSharingRequest);
             _controller.CurrentObject = null;
         }
+        public void SaveWorkflowAction(CostSharingRequest request)
+        {
+            _controller.SaveWorkflowAction(request);
+            _controller.CurrentObject = null;
+        }
         public CostSharingRequest GetCostSharingRequest(int reqId)
         {
             return _requestController.GetCostSharingRequest(reqId);

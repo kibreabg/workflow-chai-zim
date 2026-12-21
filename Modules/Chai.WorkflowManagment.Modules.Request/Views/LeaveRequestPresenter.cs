@@ -80,6 +80,10 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
         {
             _controller.SaveOrUpdateEntity(LeaveRequest);
         }
+        public void SaveWorkflowRequestSubmission(LeaveRequest LeaveRequest)
+        {
+            _controller.SaveWorkflowRequestSubmission(LeaveRequest);
+        }
         public int GetLastLeaveRequestId()
         {
             return _controller.GetLastLeaveRequestId();

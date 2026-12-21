@@ -85,6 +85,10 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
         {
             _controller.SaveOrUpdateEntity(PurchaseRequest);
         }
+        public void SaveWorkflowRequestSubmission(PurchaseRequest PurchaseRequest)
+        {
+            _controller.SaveWorkflowRequestSubmission(PurchaseRequest);
+        }
         public int GetLastPurchaseRequestId()
         {
             return _controller.GetLastPurchaseRequestId();

@@ -169,8 +169,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
 
             GetCurrentApprover();
 
-            _controller.SaveOrUpdateEntity(cashPaymentRequest);
-
+            _controller.SaveWorkflowRequestSubmission(cashPaymentRequest);
 
         }
         public void SaveOrUpdateCashPaymentRequest(CashPaymentRequest CashPaymentRequest)

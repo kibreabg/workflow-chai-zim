@@ -327,7 +327,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 {
                     SavePurchaseRequestStatus();
                     Session["PurchaseId"] = _presenter.CurrentBidAnalysisRequest.PurchaseRequest.Id;
-                    _presenter.SaveOrUpdateBidAnalysisRequest(_presenter.CurrentBidAnalysisRequest);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentBidAnalysisRequest);
                     ShowPrint();
                     EnableControls();
                     if (ddlApprovalStatus.SelectedValue != "Rejected")

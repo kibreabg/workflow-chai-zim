@@ -395,7 +395,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 {
                     SaveOperationalControlRequestStatus();
 
-                    _presenter.SaveOrUpdateOperationalControlRequest(_presenter.CurrentOperationalControlRequest);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentOperationalControlRequest);
                     ShowPrint();
                     if (ddlApprovalStatus.SelectedValue != "Rejected")
                     {

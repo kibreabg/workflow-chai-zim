@@ -206,7 +206,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
                 {
                     if ((ddlAmountType.SelectedValue == "Estimated Amount" || ddlAmountType.SelectedValue == "Actual Amount") && _presenter.CurrentCostSharingRequest.CSRAttachments.Count != 0)
                     {
-                        _presenter.SaveOrUpdateCostSharingRequest(_presenter.CurrentCostSharingRequest);
+                        _presenter.SaveWorkflowRequestSubmission(_presenter.CurrentCostSharingRequest);
                         BindCostSharingRequests();
                         Master.ShowMessage(new AppMessage("Successfully did a Cost Sharing Payment  Request, Reference No - <b>'" + _presenter.CurrentCostSharingRequest.VoucherNo + "'</b>", Chai.WorkflowManagment.Enums.RMessageType.Info));
                         Log.Info(_presenter.CurrentUser().FullName + " has requested a Cost Sharing Payment of Total Amount " + _presenter.CurrentCostSharingRequest.EstimatedTotalAmount.ToString());

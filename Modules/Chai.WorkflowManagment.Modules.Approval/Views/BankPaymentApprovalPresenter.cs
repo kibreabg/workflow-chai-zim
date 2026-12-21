@@ -69,6 +69,10 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
         {
             _controller.SaveOrUpdateEntity(BankPaymentRequest);
         }
+        public void SaveWorkflowAction(BankPaymentRequest request)
+        {
+            _controller.SaveWorkflowAction(request);
+        }
         public BankPaymentRequest GetBankPaymentRequest(int reqId)
         {
             return _requestController.GetBankPaymentRequest(reqId);

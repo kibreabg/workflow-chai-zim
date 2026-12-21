@@ -87,6 +87,10 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
         {
             _controller.SaveOrUpdateEntity(TravelAdvanceRequest);
         }
+        public void SaveWorkflowAction(TravelAdvanceRequest request)
+        {
+            _controller.SaveWorkflowAction(request);
+        }
         public IList<TravelAdvanceRequest> ListTravelAdvanceRequests(string RequestNo, string Requester, string RequestDate, string ProgressStatus)
         {
             return _controller.ListTravelAdvanceRequests(RequestNo, Requester, RequestDate, ProgressStatus);

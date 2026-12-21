@@ -210,7 +210,7 @@ namespace Chai.WorkflowManagment.Modules.Setting.Views
 
             GetCurrentApprover();
 
-            _controller.SaveOrUpdateEntity(supplier);
+            _controller.SaveWorkflowRequestSubmission(supplier);
         }
         public void CancelPage()
         {

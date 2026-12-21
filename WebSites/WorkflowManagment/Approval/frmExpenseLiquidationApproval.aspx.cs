@@ -765,7 +765,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 )
                 {
                     SaveExpenseLiquidationRequestStatus();
-                    _presenter.SaveOrUpdateExpenseLiquidationRequest(
+                    _presenter.SaveWorkflowAction(
                         _presenter.CurrentExpenseLiquidationRequest
                     );
                     ShowPrint();

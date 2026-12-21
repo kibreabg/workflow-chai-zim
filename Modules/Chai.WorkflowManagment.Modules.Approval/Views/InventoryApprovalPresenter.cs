@@ -79,6 +79,10 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
         {
             _controller.SaveOrUpdateEntity(InventoryRequest);
         }
+        public void SaveWorkflowAction(InventoryRequest request)
+        {
+            _controller.SaveWorkflowAction(request);
+        }
         public AssignJob GetAssignedJobbycurrentuser(int userId)
         {
             return _controller.GetAssignedJobbycurrentuser(userId);

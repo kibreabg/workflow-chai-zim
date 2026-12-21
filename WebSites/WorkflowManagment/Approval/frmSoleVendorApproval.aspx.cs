@@ -280,7 +280,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 {
                     SaveSoleVendorRequestStatus();
                     Session["PurchaseId"] = _presenter.CurrentSoleVendorRequest.PurchaseRequest.Id;
-                    _presenter.SaveOrUpdateSoleVendorRequest(_presenter.CurrentSoleVendorRequest);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentSoleVendorRequest);
                     ShowPrint();
                     if (ddlApprovalStatus.SelectedValue != "Rejected")
                     {

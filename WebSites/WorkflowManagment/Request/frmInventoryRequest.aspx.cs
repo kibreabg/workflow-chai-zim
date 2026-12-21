@@ -415,7 +415,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
             {
                 if (_presenter.CurrentInventoryRequest.InventoryRequestStatuses.Any())
                 {
-                    _presenter.SaveOrUpdateInventoryRequest(_presenter.CurrentInventoryRequest);
+                    _presenter.SaveWorkflowRequestSubmission(_presenter.CurrentInventoryRequest);
                     BindSearchInventoryRequestGrid();
                     Master.ShowMessage(new AppMessage("Successfully did a Inventory Request, Reference No - <b>'" + _presenter.CurrentInventoryRequest.RequestNo + "'</b> ", RMessageType.Info));
                     btnRequest.Visible = false;

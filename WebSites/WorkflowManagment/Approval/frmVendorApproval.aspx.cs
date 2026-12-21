@@ -400,7 +400,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                     {
                         _presenter.CurrentSupplier.SupplierType = _presenter.GetSupplierType(Convert.ToInt32(ddlSupplierType.SelectedValue));
                     }
-                    _presenter.SaveOrUpdateSupplier(_presenter.CurrentSupplier);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentSupplier);
                     ShowPrint();
                     if (ddlApprovalStatus.SelectedValue != "Rejected")
                         Master.ShowMessage(new AppMessage("Vendor Approval Processed", RMessageType.Info));

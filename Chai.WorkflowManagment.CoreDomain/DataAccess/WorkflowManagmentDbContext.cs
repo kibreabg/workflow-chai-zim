@@ -1,4 +1,5 @@
 ﻿using Chai.WorkflowManagment.CoreDomain.Admins;
+using Chai.WorkflowManagment.CoreDomain.Audit;
 using Chai.WorkflowManagment.CoreDomain.Approval;
 using Chai.WorkflowManagment.CoreDomain.Infrastructure;
 using Chai.WorkflowManagment.CoreDomain.Request;
@@ -62,6 +63,7 @@ namespace Chai.WorkflowManagment.CoreDomain.DataAccess
         public DbSet<CashPaymentRequestDetail> CashPaymentRequestDetails { get; set; }
         public DbSet<CashPaymentRequestStatus> CashPaymentRequestStatuses { get; set; }
         public DbSet<CPRAttachment> CPRAttachments { get; set; }
+        public DbSet<WorkflowAuditEvent> WorkflowAuditEvents { get; set; }
 
         public DbSet<CostSharingRequest> CostSharingRequests { get; set; }
         public DbSet<CostSharingRequestDetail> CostSharingRequestDetails { get; set; }

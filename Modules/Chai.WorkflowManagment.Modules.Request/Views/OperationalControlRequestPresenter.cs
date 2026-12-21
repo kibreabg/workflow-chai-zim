@@ -159,7 +159,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
                 SaveOperationalControlRequestStatus();
             GetCurrentApprover();
 
-            _controller.SaveOrUpdateEntity(OperationalControlRequest);
+            _controller.SaveWorkflowRequestSubmission(OperationalControlRequest);
         }
         public void SaveOrUpdateOperationalControlRequest(OperationalControlRequest OperationalControlRequest)
         {

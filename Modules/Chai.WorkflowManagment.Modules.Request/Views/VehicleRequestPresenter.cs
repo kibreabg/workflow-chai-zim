@@ -150,7 +150,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
 
             _controller.SaveOrUpdateEntity(vehicleRequest);
             vehicleRequest.RequestNo += vehicleRequest.Id.ToString();
-            _controller.SaveOrUpdateEntity(vehicleRequest);
+            _controller.SaveWorkflowRequestSubmission(vehicleRequest);
             _controller.CurrentObject = null;
         }
         public void CancelPage()

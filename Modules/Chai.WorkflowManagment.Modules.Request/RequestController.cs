@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Transactions;
 using Chai.WorkflowManagment.CoreDomain;
+using Chai.WorkflowManagment.CoreDomain.Audit;
 using Chai.WorkflowManagment.CoreDomain.DataAccess;
 using Chai.WorkflowManagment.CoreDomain.Request;
 using Chai.WorkflowManagment.CoreDomain.Requests;
@@ -981,12 +983,9 @@ namespace Chai.WorkflowManagment.Modules.Request
             where T : class
         {
             IEntity entity = (IEntity)item;
-            if (entity.Id == 0)
-                _workspace.Add<T>(item);
-            else
-                _workspace.Update<T>(item);
             try
             {
+                PersistEntity(item, entity);
                 _workspace.CommitChanges();
             }
             catch (Exception ex)
@@ -995,6 +994,51 @@ namespace Chai.WorkflowManagment.Modules.Request
                 ExceptionUtility.NotifySystemOps(ex, ex.Source);
                 throw; // Rethrow so callers can observe the failure and handle/abort appropriately
             }
+        }
+
+        public void SaveWorkflowRequestSubmission<T>(T item)
+            where T : class
+        {
+            SaveWorkflowRequestSubmission(item, (IEntity)item);
+        }
+
+        public void SaveWorkflowRequestSubmission<T>(T persistenceRoot, IEntity auditSubject)
+            where T : class
+        {
+            try
+            {
+                if (persistenceRoot == null)
+                    throw new ArgumentNullException("persistenceRoot");
+                if (auditSubject == null)
+                    throw new ArgumentNullException("auditSubject");
+
+                WorkflowAuditEvent auditEvent;
+                if (!WorkflowAuditEventService.TryCreateSubmissionEvent(auditSubject, GetCurrentUser(), out auditEvent))
+                    throw new InvalidOperationException("The workflow request is not in a submittable status.");
+
+                using (var scope = new TransactionScope())
+                {
+                    PersistEntity(persistenceRoot, (IEntity)persistenceRoot);
+                    _workspace.CommitChanges();
+                    WorkflowAuditEventService.AddEvent(_workspace, auditEvent, auditSubject.Id);
+                    scope.Complete();
+                }
+            }
+            catch (Exception ex)
+            {
+                ExceptionUtility.LogException(ex, ex.Source);
+                ExceptionUtility.NotifySystemOps(ex, ex.Source);
+                throw;
+            }
+        }
+
+        private void PersistEntity<T>(T item, IEntity entity)
+            where T : class
+        {
+            if (entity.Id == 0)
+                _workspace.Add<T>(item);
+            else
+                _workspace.Update<T>(item);
         }
 
         public void DeleteEntity<T>(T item)
