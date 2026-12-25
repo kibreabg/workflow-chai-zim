@@ -77,6 +77,11 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
 			_controller.SaveOrUpdateEntity(FuelCardRequest);
 		}
 
+		public void SaveWorkflowRequestSubmission(FuelCardRequest FuelCardRequest)
+		{
+			_controller.SaveWorkflowRequestSubmission(FuelCardRequest);
+		}
+
 		public void SaveOrUpdateFuelCardRequest()
 		{
 			FuelCardRequest FuelCardRequest = CurrentFuelCardRequest;

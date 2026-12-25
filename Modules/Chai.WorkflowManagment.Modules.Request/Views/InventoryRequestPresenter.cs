@@ -75,6 +75,10 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
         {
             _controller.SaveOrUpdateEntity(InventoryRequest);
         }
+        public void SaveWorkflowRequestSubmission(InventoryRequest InventoryRequest)
+        {
+            _controller.SaveWorkflowRequestSubmission(InventoryRequest);
+        }
         public int GetLastInventoryRequestId()
         {
             return _controller.GetLastInventoryRequestId();

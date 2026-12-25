@@ -281,7 +281,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 {
                     SaveFuelCardRequestStatus();
                    
-                    _presenter.SaveOrUpdateFuelCardRequest(_presenter.CurrentFuelCardRequest);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentFuelCardRequest);
                     ShowPrint();
                     if (ddlApprovalStatus.SelectedValue != "Rejected")
                     {

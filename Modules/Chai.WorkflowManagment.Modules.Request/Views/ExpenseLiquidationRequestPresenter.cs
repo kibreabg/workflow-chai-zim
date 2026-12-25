@@ -146,7 +146,9 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
             if (CurrentTravelAdvanceRequest.ExpenseLiquidationRequest.ExpenseLiquidationRequestStatuses.Count == 0)
                 SaveExpenseLiquidationRequestStatus();
             GetCurrentApprover();
-            _controller.SaveOrUpdateEntity(CurrentTravelAdvanceRequest);
+            _controller.SaveWorkflowRequestSubmission(
+                CurrentTravelAdvanceRequest,
+                CurrentTravelAdvanceRequest.ExpenseLiquidationRequest);
         }
         public void CancelPage()
         {

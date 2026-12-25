@@ -82,6 +82,10 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
         {
             _controller.SaveOrUpdateEntity(FuelCardRequest);
         }
+        public void SaveWorkflowAction(FuelCardRequest request)
+        {
+            _controller.SaveWorkflowAction(request);
+        }
         public void CancelPage()
         {
             _controller.Navigate(String.Format("~/Setting/Default.aspx?{0}=3", AppConstants.TABID));

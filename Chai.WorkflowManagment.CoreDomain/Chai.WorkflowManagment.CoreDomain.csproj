@@ -103,6 +103,7 @@
     <Compile Include="Infrastructure\ReadOnlyEFWorkspace.cs" />
     <Compile Include="IReadOnlyWorkspace.cs" />
     <Compile Include="IWorkspace.cs" />
+    <Compile Include="Audit\WorkflowAuditEvent.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Report\CashPaymentReport.cs" />
     <Compile Include="Report\FuelCardReport.cs" />

@@ -164,7 +164,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
 
             soleVendorRequest.PurchaseRequest = _controller.GetPurchaseRequest(View.GetPurchaseRequestId);
 
-            _controller.SaveOrUpdateEntity(soleVendorRequest);
+            _controller.SaveWorkflowRequestSubmission(soleVendorRequest);
             _controller.CurrentObject = null;
         }
         public void SaveOrUpdateSoleVendorRequest(SoleVendorRequest SoleVendorRequest)

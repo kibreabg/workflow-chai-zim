@@ -420,7 +420,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
 					SaveTravelAdvanceRequestStatus();
 
 					_presenter.CurrentTravelAdvanceRequest.Account = _presenter.GetAccount(Convert.ToInt32(ddlAccount.SelectedValue));
-					_presenter.SaveOrUpdateTravelAdvanceRequest(_presenter.CurrentTravelAdvanceRequest);
+					_presenter.SaveWorkflowAction(_presenter.CurrentTravelAdvanceRequest);
 					ShowPrint();
 					if (ddlApprovalStatus.SelectedValue != "Rejected")
 						Master.ShowMessage(new AppMessage("Travel Advance Approval Processed", Chai.WorkflowManagment.Enums.RMessageType.Info));

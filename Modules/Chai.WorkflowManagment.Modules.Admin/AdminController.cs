@@ -1,5 +1,6 @@
 using Chai.WorkflowManagment.CoreDomain;
 using Chai.WorkflowManagment.CoreDomain.Admins;
+using Chai.WorkflowManagment.CoreDomain.Audit;
 using Chai.WorkflowManagment.CoreDomain.DataAccess;
 using Chai.WorkflowManagment.CoreDomain.Setting;
 using Chai.WorkflowManagment.CoreDomain.Users;
@@ -37,6 +38,35 @@ namespace Chai.WorkflowManagment.Modules.Admin
 		public IList<AppUser> GetUsers()
 		{
 			return WorkspaceFactory.CreateReadOnly().Query<AppUser>(null).ToList();
+		}
+		public IList<WorkflowAuditEvent> GetAuditTrailEvents(
+			DateTime? occurredFromUtc,
+			DateTime? occurredBeforeUtc,
+			string module,
+			string actor,
+			string action,
+			string reference,
+			string status,
+			int maximumRows)
+		{
+			using (IReadOnlyWorkspace readOnly = WorkspaceFactory.CreateReadOnly())
+			{
+				return WorkflowAuditEventService.GetEvents(readOnly, occurredFromUtc, occurredBeforeUtc, module, actor, action, reference, status, maximumRows);
+			}
+		}
+		public IList<string> GetAuditModules()
+		{
+			using (IReadOnlyWorkspace readOnly = WorkspaceFactory.CreateReadOnly())
+			{
+				return WorkflowAuditEventService.GetModules(readOnly);
+			}
+		}
+		public IList<string> GetAuditActions()
+		{
+			using (IReadOnlyWorkspace readOnly = WorkspaceFactory.CreateReadOnly())
+			{
+				return WorkflowAuditEventService.GetActions(readOnly);
+			}
 		}
 		public Role GetRoleById(int roleid)
 		{

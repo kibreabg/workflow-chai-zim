@@ -133,7 +133,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
                 SaveBankPaymentRequestStatus();
             GetCurrentApprover();
 
-            _controller.SaveOrUpdateEntity(BankPaymentRequest);
+            _controller.SaveWorkflowRequestSubmission(BankPaymentRequest);
         }
         public void SaveOrUpdateBankPaymentRequest(BankPaymentRequest BankPaymentRequest)
         {

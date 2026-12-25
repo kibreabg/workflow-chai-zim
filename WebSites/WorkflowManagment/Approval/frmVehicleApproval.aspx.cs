@@ -602,7 +602,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 if (_presenter.CurrentVehicleRequest.ProgressStatus != ProgressStatus.Completed.ToString())
                 {
                     SaveVehicleRequestStatus();
-                    _presenter.SaveOrUpdateVehicleRequest(_presenter.CurrentVehicleRequest);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentVehicleRequest);
                     ShowPrint();
                     Master.ShowMessage(new AppMessage("Vehicle Request Approval Processed ", Chai.WorkflowManagment.Enums.RMessageType.Info));
                     btnApprove.Enabled = false;

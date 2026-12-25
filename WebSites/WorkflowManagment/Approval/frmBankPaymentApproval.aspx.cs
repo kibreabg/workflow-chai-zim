@@ -278,7 +278,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 if (_presenter.CurrentBankPaymentRequest.ProgressStatus != ProgressStatus.Completed.ToString())
                 {
                     SaveBankPaymentRequestStatus();
-                    _presenter.SaveOrUpdateBankPaymentRequest(_presenter.CurrentBankPaymentRequest);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentBankPaymentRequest);
                     ShowPrint();
                     Master.ShowMessage(new AppMessage("Bank Payment Request Successfully Approved!", Chai.WorkflowManagment.Enums.RMessageType.Info));
                     btnApprove.Enabled = false;

@@ -298,8 +298,9 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 }
             }
         }
-        private void SaveCashPaymentRequestStatus()
+        private CashPaymentRequestStatus SaveCashPaymentRequestStatus()
         {
+            CashPaymentRequestStatus actedStatus = null;
             foreach (CashPaymentRequestStatus CPRS in _presenter.CurrentCashPaymentRequest.CashPaymentRequestStatuses)
             {
                 if ((CPRS.Approver == _presenter.CurrentUser().Id || (CPRS.ApproverPosition == _presenter.CurrentUser().EmployeePosition.Id) || _presenter.CurrentUser().Id == (_presenter.GetAssignedJobbycurrentuser(CPRS.Approver) != null ? _presenter.GetAssignedJobbycurrentuser(CPRS.Approver).AssignedTo : 0)) && CPRS.WorkflowLevel == _presenter.CurrentCashPaymentRequest.CurrentLevel)
@@ -309,6 +310,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                     CPRS.PaymentType = ddlAccount.SelectedValue;
                     CPRS.Date = DateTime.Now;
                     CPRS.AssignedBy = _presenter.GetAssignedJobbycurrentuser(CPRS.Approver) != null ? _presenter.GetAssignedJobbycurrentuser(CPRS.Approver).AppUser.FullName : "";
+                    actedStatus = CPRS;
                     if (CPRS.ApprovalStatus != ApprovalStatus.Rejected.ToString())
                     {
                         if (_presenter.CurrentCashPaymentRequest.CurrentLevel == _presenter.CurrentCashPaymentRequest.CashPaymentRequestStatuses.Count)
@@ -338,6 +340,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 }
 
             }
+            return actedStatus;
         }
         protected void grvCashPaymentRequestList_RowCommand(object sender, GridViewCommandEventArgs e)
         {
@@ -484,8 +487,15 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
             {
                 if (_presenter.CurrentCashPaymentRequest.ProgressStatus != ProgressStatus.Completed.ToString())
                 {
-                    SaveCashPaymentRequestStatus();
-                    _presenter.SaveOrUpdateCashPaymentRequest(_presenter.CurrentCashPaymentRequest);
+                    CashPaymentRequestStatus actedStatus = SaveCashPaymentRequestStatus();
+                    if (actedStatus == null)
+                    {
+                        _presenter.SaveOrUpdateCashPaymentRequest(_presenter.CurrentCashPaymentRequest);
+                    }
+                    else
+                    {
+                        _presenter.SaveCashPaymentWorkflowAction(_presenter.CurrentCashPaymentRequest);
+                    }
                     ShowPrint();
                     if (ddlApprovalStatus.SelectedValue != "Rejected")
                     {

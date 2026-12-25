@@ -6,6 +6,7 @@ using Microsoft.Practices.CompositeWeb;
 
 using Chai.WorkflowManagment.CoreDomain.Users;
 using Chai.WorkflowManagment.Shared;
+using Chai.WorkflowManagment.CoreDomain.Audit;
 
 namespace Chai.WorkflowManagment.Modules.Admin.Views
 {
@@ -30,6 +31,28 @@ namespace Chai.WorkflowManagment.Modules.Admin.Views
 
         public AdminController Controller { get { return _controller; } }
 
+        public IList<WorkflowAuditEvent> GetAuditTrailEvents(
+            DateTime? occurredFromUtc,
+            DateTime? occurredBeforeUtc,
+            string module,
+            string actor,
+            string action,
+            string reference,
+            string status,
+            int maximumRows)
+        {
+            return _controller.GetAuditTrailEvents(occurredFromUtc, occurredBeforeUtc, module, actor, action, reference, status, maximumRows);
+        }
+
+        public IList<string> GetAuditModules()
+        {
+            return _controller.GetAuditModules();
+        }
+
+        public IList<string> GetAuditActions()
+        {
+            return _controller.GetAuditActions();
+        }
        
     }
 }

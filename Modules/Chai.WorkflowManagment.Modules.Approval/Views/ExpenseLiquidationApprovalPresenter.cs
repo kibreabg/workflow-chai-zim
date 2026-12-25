@@ -82,6 +82,10 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
         {
             _controller.SaveOrUpdateEntity(expenseLiquidationRequest);
         }
+        public void SaveWorkflowAction(ExpenseLiquidationRequest request)
+        {
+            _controller.SaveWorkflowAction(request);
+        }
         public void DeleteExpenseLiquidationRequest(ExpenseLiquidationRequest expenseLiquidationRequest)
         {
             _controller.DeleteEntity(expenseLiquidationRequest);

@@ -89,6 +89,10 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
         {
             _controller.SaveOrUpdateEntity(Supplier);
         }
+        public void SaveWorkflowAction(Supplier supplier)
+        {
+            _controller.SaveWorkflowAction(supplier);
+        }
         public IList<Supplier> ListSuppliers(string RequestNo, string RequestDate, string ProgressStatus)
         {
             return _settingController.ListSuppliers(RequestNo, RequestDate, ProgressStatus);

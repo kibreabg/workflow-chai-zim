@@ -178,7 +178,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
             SaveBidAnalysisRequestStatus();
             GetCurrentApprover();
 
-            _controller.SaveOrUpdateEntity(bidAnalysisRequest);
+            _controller.SaveWorkflowRequestSubmission(bidAnalysisRequest);
             _controller.CurrentObject = null;
             if (CurrentBidAnalysisRequest.BidAnalysisRequestStatuses.Count == 0 && CurrentBidAnalysisRequest.GetBidderbyRank().Rank == 1)
                 foreach (Bidder bider in CurrentBidAnalysisRequest.Bidders)

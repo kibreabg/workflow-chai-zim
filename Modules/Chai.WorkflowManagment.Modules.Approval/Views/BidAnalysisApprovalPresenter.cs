@@ -86,6 +86,10 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
          {
              _controller.SaveOrUpdateEntity(BidAnalysisRequest);
          }
+         public void SaveWorkflowAction(BidAnalysisRequest request)
+         {
+             _controller.SaveWorkflowAction(request);
+         }
          
          public void CancelPage()
          {

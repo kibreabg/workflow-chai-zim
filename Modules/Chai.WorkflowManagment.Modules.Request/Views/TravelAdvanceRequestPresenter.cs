@@ -157,7 +157,7 @@ namespace Chai.WorkflowManagment.Modules.Request.Views
                 SaveTravelAdvanceRequestStatus();
             GetCurrentApprover();
 
-            _controller.SaveOrUpdateEntity(travelAdvanceRequest);
+            _controller.SaveWorkflowRequestSubmission(travelAdvanceRequest);
             _controller.CurrentObject = null;
         }
         public void SaveOrUpdateTARequest(TravelAdvanceRequest TravelAdvanceRequest)

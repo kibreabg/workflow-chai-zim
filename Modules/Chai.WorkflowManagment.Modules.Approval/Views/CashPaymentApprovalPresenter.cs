@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using Chai.WorkflowManagment.CoreDomain.Requests;
 using System.Text;
 using Microsoft.Practices.ObjectBuilder;
 using Microsoft.Practices.CompositeWeb;
 using Chai.WorkflowManagment.CoreDomain.Setting;
 using Chai.WorkflowManagment.Shared;
-using Chai.WorkflowManagment.CoreDomain.Requests;
 using Chai.WorkflowManagment.Modules.Admin;
 using Chai.WorkflowManagment.CoreDomain.Users;
 using Chai.WorkflowManagment.Modules.Setting;
@@ -66,6 +66,11 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
         public void SaveOrUpdateCashPaymentRequest(CashPaymentRequest CashPaymentRequest)
         {
             _controller.SaveOrUpdateEntity(CashPaymentRequest);
+            _controller.CurrentObject = null;
+        }
+        public void SaveCashPaymentWorkflowAction(CashPaymentRequest CashPaymentRequest)
+        {
+            _controller.SaveWorkflowAction(CashPaymentRequest);
             _controller.CurrentObject = null;
         }
         public CashPaymentRequest GetCashPaymentRequest(int reqId)

@@ -240,7 +240,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                 if (_presenter.CurrentInventoryRequest.ProgressStatus != ProgressStatus.Completed.ToString())
                 {
                     SaveInventoryRequestStatus();
-                    _presenter.SaveOrUpdateInventoryRequest(_presenter.CurrentInventoryRequest);
+                    _presenter.SaveWorkflowAction(_presenter.CurrentInventoryRequest);
                     ShowPrint();
                     Master.ShowMessage(new AppMessage("Inventory Approval Processed", RMessageType.Info));
                     btnApprove.Enabled = false;

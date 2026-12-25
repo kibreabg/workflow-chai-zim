@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Transactions;
+using Chai.WorkflowManagment.CoreDomain.Audit;
 using Chai.WorkflowManagment.CoreDomain;
 using Chai.WorkflowManagment.CoreDomain.Approval;
 using Chai.WorkflowManagment.CoreDomain.DataAccess;
@@ -1038,12 +1041,34 @@ namespace Chai.WorkflowManagment.Modules.Approval
             where T : class
         {
             IEntity entity = (IEntity)item;
+            PersistEntity(item, entity);
+            _workspace.CommitChanges();
+        }
+
+        public void SaveWorkflowAction<T>(T item)
+            where T : class
+        {
+            IEntity entity = (IEntity)item;
+            WorkflowAuditEvent auditEvent;
+            if (!WorkflowAuditEventService.TryCreateDecisionEvent(item, GetCurrentUser(), out auditEvent))
+                throw new InvalidOperationException("The workflow action could not be recorded.");
+
+            using (var scope = new TransactionScope())
+            {
+                PersistEntity(item, entity);
+                _workspace.CommitChanges();
+                WorkflowAuditEventService.AddEvent(_workspace, auditEvent, entity.Id);
+                scope.Complete();
+            }
+        }
+
+        private void PersistEntity<T>(T item, IEntity entity)
+            where T : class
+        {
             if (entity.Id == 0)
                 _workspace.Add<T>(item);
             else
                 _workspace.Update<T>(item);
-
-            _workspace.CommitChanges();
         }
 
         public void DeleteEntity<T>(T item)

@@ -475,7 +475,7 @@ namespace Chai.WorkflowManagment.Modules.Approval.Views
                     SaveCostSharingRequestStatus();
                     if (ddlAccount.SelectedValue != "0")
 
-                        _presenter.SaveOrUpdateCostSharingRequest(_presenter.CurrentCostSharingRequest);
+                        _presenter.SaveWorkflowAction(_presenter.CurrentCostSharingRequest);
                     ShowPrint();
                     if (ddlApprovalStatus.SelectedValue != "Rejected")
                     {
